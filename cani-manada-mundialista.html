@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manada Cani Mundialista</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f7f8fa;
+      --line: #e4e8ef;
+      --text: #12151a;
+      --text-soft: #5f6674;
+      --red: #c8102e;
+      --red-deep: #970c24;
+      --green: #178652;
+      --green-soft: #effaf4;
+      --red-soft: #fff7f8;
+      --shadow-xl: 0 30px 70px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 36px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 12px 24px rgba(15, 23, 42, 0.06);
+      --radius-xl: 30px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #ffffff;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .page {
+      width: min(1480px, calc(100% - 24px));
+      margin: 14px auto 28px;
+    }
+
+    .intro-screen[hidden],
+    .experience-screen[hidden] {
+      display: none !important;
+    }
+
+    .shell,
+    .panel,
+    .scroll-card,
+    .modal-card,
+    .result-item {
+      background: #ffffff;
+    }
+
+    .intro-screen {
+      min-height: calc(100vh - 28px);
+      display: grid;
+      place-items: center;
+      padding: 24px 0;
+    }
+
+    .phone-mockup {
+      width: min(100%, 430px);
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 36px;
+      background: linear-gradient(180deg, #ffffff, #fafbfc);
+      box-shadow: 0 36px 80px rgba(15, 23, 42, 0.12);
+    }
+
+    .phone-inner {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: #ffffff;
+    }
+
+    .insta-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid #f0f2f5;
+    }
+
+    .insta-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .cani-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--red), var(--red-deep));
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      box-shadow: 0 12px 20px rgba(200, 16, 46, 0.18);
+    }
+
+    .insta-brand strong,
+    .insta-brand span {
+      display: block;
+    }
+
+    .insta-brand strong {
+      font-size: 0.98rem;
+      line-height: 1.1;
+    }
+
+    .insta-brand span {
+      color: var(--text-soft);
+      font-size: 0.82rem;
+      line-height: 1.2;
+    }
+
+    .insta-more {
+      color: var(--text-soft);
+      font-size: 1.5rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+    }
+
+    .post-media {
+      display: block;
+      overflow: hidden;
+      border-bottom: 1px solid #f0f2f5;
+      background: #ffffff;
+    }
+
+    .post-image-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    .post-image-button img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .insta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px 10px;
+    }
+
+    .insta-actions-left,
+    .insta-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .insta-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+
+    .insta-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .insta-meta {
+      display: grid;
+      gap: 8px;
+      padding: 0 18px 18px;
+    }
+
+    .insta-likes {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+
+    .insta-caption {
+      margin: 0;
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+
+    .insta-caption strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .shell {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      background: linear-gradient(180deg, #ffffff, #fcfcfd);
+    }
+
+    .hero {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--red);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-weight: 900;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: clamp(1rem, 1.6vw, 1.12rem);
+      line-height: 1.55;
+      max-width: 70ch;
+      text-align: center;
+    }
+
+    .status-row,
+    .summary-grid,
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .status-row {
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .status-pill,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--text-soft);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .progress-track {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f2f4f7;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--red), #ea6048);
+      transition: width 220ms ease;
+    }
+
+    .section-block + .section-block {
+      margin-top: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head.centered {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .section-head.centered > div {
+      display: grid;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .section-head h2,
+    .panel-title,
+    .modal-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+    }
+
+    .section-head p,
+    .panel-copy,
+    .field-copy,
+    .result-copy,
+    .modal-copy,
+    .product-meta p,
+    .result-item span {
+      margin: 0;
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+
+    .scroll-row {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      scroll-snap-type: x proximity;
+    }
+
+    .scroll-row::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .scroll-row::-webkit-scrollbar-thumb {
+      background: #d6dbe3;
+      border-radius: 999px;
+    }
+
+    .scroll-card {
+      flex: 0 0 176px;
+      padding: 12px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+      scroll-snap-align: start;
+    }
+
+    .player-card {
+      cursor: grab;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    }
+
+    .player-card.dragging {
+      opacity: 0.52;
+      border-color: var(--red);
+      box-shadow: 0 16px 30px rgba(200, 16, 46, 0.12);
+    }
+
+    .player-card.assigned {
+      background: #fff9fa;
+      border-color: #f0ccd4;
+    }
+
+    .thumb {
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      background: #eef1f5;
+      margin-bottom: 10px;
+    }
+
+    .player-card h3,
+    .player-card p,
+    .product-meta h3,
+    .product-meta p,
+    .slot-name,
+    .slot-real {
+      margin: 0;
+    }
+
+    .player-card h3,
+    .product-meta h3 {
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .player-card p,
+    .product-meta p {
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    .card-meta {
+      display: grid;
+      gap: 8px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .panel-head,
+    .panel-body,
+    .result-body {
+      padding: 18px;
+    }
+
+    .panel-head {
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff, #fafbfc);
+    }
+
+    .panel-head.centered {
+      display: grid;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .pitch-wrap {
+      padding: 18px;
+    }
+
+    .pitch {
+      position: relative;
+      min-height: 760px;
+      overflow: hidden;
+      border-radius: 32px;
+      border: 1px solid #d3eadb;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          #1f8f51 0 66px,
+          #197d46 66px 132px
+        );
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+    }
+
+    .pitch::before,
+    .pitch::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pitch::before {
+      inset: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.74);
+      border-radius: 24px;
+    }
+
+    .pitch::after {
+      top: 50%;
+      left: 24px;
+      right: 24px;
+      border-top: 2px solid rgba(255, 255, 255, 0.74);
+      transform: translateY(-50%);
+    }
+
+    .mid-circle,
+    .penalty,
+    .goal-box {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 2px solid rgba(255, 255, 255, 0.74);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .mid-circle {
+      top: 50%;
+      width: 220px;
+      height: 220px;
+      margin-top: -110px;
+      border-radius: 50%;
+    }
+
+    .penalty.top {
+      top: 16px;
+      width: 300px;
+      height: 120px;
+      border-top: 0;
+    }
+
+    .penalty.bottom {
+      bottom: 16px;
+      width: 300px;
+      height: 120px;
+      border-bottom: 0;
+    }
+
+    .goal-box.top {
+      top: 16px;
+      width: 150px;
+      height: 54px;
+      border-top: 0;
+    }
+
+    .goal-box.bottom {
+      bottom: 16px;
+      width: 150px;
+      height: 54px;
+      border-bottom: 0;
+    }
+
+    .spot {
+      position: absolute;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88);
+      transform: translateX(-50%);
+      z-index: 0;
+    }
+
+    .spot.top { top: 92px; }
+    .spot.center { top: 50%; margin-top: -5px; }
+    .spot.bottom { bottom: 92px; }
+
+    .slot {
+      position: absolute;
+      z-index: 1;
+      width: 136px;
+      min-height: 142px;
+      padding: 10px;
+      transform: translate(-50%, -50%);
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.46);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .slot.drop-ready {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 16px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .slot.filled {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .slot-avatar {
+      width: 70px;
+      height: 70px;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.56);
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .slot-label {
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .slot-name {
+      color: #ffffff;
+      font-size: 1rem;
+      line-height: 1.06;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .slot-real {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.76rem;
+      line-height: 1.28;
+      text-align: center;
+    }
+
+    .summary-box {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface-soft);
+    }
+
+    .summary-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 12px;
+    }
+
+    .summary-card {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .summary-card small {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-soft);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 900;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 1.02rem;
+      line-height: 1.35;
+    }
+
+    .result-shell {
+      margin-top: 18px;
+      display: none;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 16px;
+    }
+
+    .result-shell.visible {
+      display: grid;
+    }
+
+    .result-pitch {
+      min-height: 650px;
+    }
+
+    .result-list {
+      display: grid;
+      gap: 10px;
+      max-height: 650px;
+      overflow: auto;
+      padding: 18px;
+    }
+
+    .result-list::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .result-list::-webkit-scrollbar-thumb {
+      background: #d6dbe3;
+      border-radius: 999px;
+    }
+
+    .result-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .result-thumb {
+      width: 58px;
+      height: 58px;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #eef1f5;
+      flex: 0 0 auto;
+    }
+
+    .portafolio-card .thumb img {
+      object-fit: contain;
+      background: #ffffff;
+      padding: 8px;
+    }
+
+    .vip-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .vip-btn {
+      min-width: min(100%, 680px);
+      padding: 26px 36px;
+      border-radius: 26px;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--red), var(--red-deep));
+      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      box-shadow:
+        0 0 0 0 rgba(200, 16, 46, 0.24),
+        0 28px 52px rgba(200, 16, 46, 0.28);
+      animation: pulseGlow 2.2s ease-in-out infinite;
+      transition: transform 180ms ease;
+      text-transform: uppercase;
+    }
+
+    .vip-btn:hover,
+    .close-btn:hover,
+    .primary-btn:hover,
+    .secondary-btn:hover,
+    .option-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .vip-btn:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      animation: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(12, 14, 18, 0.46);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+    }
+
+    .modal.visible {
+      display: flex;
+      animation: fadeIn 220ms ease;
+    }
+
+    .modal-card {
+      width: min(720px, 100%);
+      max-height: calc(100vh - 40px);
+      overflow: auto;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 32px 72px rgba(15, 23, 42, 0.16);
+      animation: slideUp 240ms ease;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .close-btn,
+    .primary-btn,
+    .secondary-btn,
+    .option-btn {
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .close-btn {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .question-visual {
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 16 / 8.5;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: #f4f6f8;
+      margin-bottom: 18px;
+    }
+
+    .question-visual img {
+      object-fit: contain;
+      background: #ffffff;
+      padding: 12px;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      line-height: 1.55;
+    }
+
+    .feedback.visible {
+      display: block;
+    }
+
+    .feedback.error {
+      color: var(--red);
+      background: var(--red-soft);
+      border-color: #f0ccd4;
+    }
+
+    .feedback.success {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: #cfe8da;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 900;
+    }
+
+    .primary-btn {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--red), var(--red-deep));
+      box-shadow: 0 16px 30px rgba(200, 16, 46, 0.18);
+    }
+
+    .secondary-btn {
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--line);
+    }
+
+    .form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 20px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.08);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+      min-width: 280px;
+      max-width: calc(100% - 24px);
+      padding: 14px 18px;
+      border-radius: 16px;
+      color: #ffffff;
+      background: rgba(17, 18, 22, 0.95);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+      transition: opacity 220ms ease, transform 220ms ease;
+      z-index: 80;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 0 0 rgba(200, 16, 46, 0.18),
+          0 24px 40px rgba(200, 16, 46, 0.22);
+      }
+      50% {
+        box-shadow:
+          0 0 0 12px rgba(200, 16, 46, 0),
+          0 26px 44px rgba(200, 16, 46, 0.28);
+      }
+    }
+
+    @media (max-width: 1240px) {
+      .status-row,
+      .layout,
+      .result-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .summary-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pitch {
+        min-height: 700px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100%, calc(100% - 10px));
+        margin: 5px auto 16px;
+      }
+
+      .shell,
+      .panel-head,
+      .panel-body,
+      .result-body,
+      .pitch-wrap {
+        padding: 14px;
+      }
+
+      .pitch {
+        min-height: 620px;
+      }
+
+      .slot {
+        width: 104px;
+        min-height: 118px;
+        padding: 8px;
+      }
+
+      .slot-avatar {
+        width: 54px;
+        height: 54px;
+      }
+
+      .slot-name {
+        font-size: 0.88rem;
+      }
+
+      .slot-real {
+        font-size: 0.7rem;
+      }
+
+      .scroll-card {
+        flex-basis: 150px;
+      }
+
+      .phone-mockup {
+        width: min(100%, 100%);
+        padding: 10px;
+        border-radius: 28px;
+      }
+
+      .vip-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="intro-screen" id="introScreen">
+      <div class="phone-mockup">
+        <div class="phone-inner">
+          <div class="insta-topbar">
+            <div class="insta-brand">
+              <div class="cani-mark">CANI</div>
+              <div>
+                <strong>cani.ec</strong>
+                <span>Patrocinado</span>
+              </div>
+            </div>
+            <div class="insta-more">...</div>
+          </div>
+
+          <div class="post-media">
+            <button class="post-image-button" id="introStartButton" type="button" aria-label="Entrar a la dinámica">
+              <img src="file:///Users/bioalimentar/Downloads/Mundial%20canino.jpeg" alt="Mundial canino">
+            </button>
+          </div>
+
+          <div class="insta-actions">
+            <div class="insta-actions-left">
+              <span class="insta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.33-8.08C.53 9.53 2.5 5 6.85 5c2.25 0 3.53 1.25 4.15 2.28C11.62 6.25 12.9 5 15.15 5c4.35 0 6.32 4.53 4.18 7.92C19 16.65 12 21 12 21z"/></svg>
+              </span>
+              <span class="insta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/></svg>
+              </span>
+              <span class="insta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+              </span>
+            </div>
+            <div class="insta-actions-right">
+              <span class="insta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M19 21 12 16 5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="insta-meta">
+            <p class="insta-likes">12.384 Me gusta</p>
+            <p class="insta-caption">
+              <strong>cani.ec</strong>
+              Gana pases VIP para el Fan Fest y vive todos los partidos del mundial con la mejor energía.
+              Arma tu propia manada mundialista y gana.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell experience-screen" id="experienceScreen" hidden>
+      <header class="hero">
+        <p class="eyebrow">Experiencia interactiva CANI</p>
+        <h1 class="title">Manada Cani Mundialista</h1>
+        <p class="subtitle">Arrastra tus cracks perrunos y crea el equipo de tus sueños con Cani</p>
+      </header>
+
+      <div class="status-row">
+        <div class="status-pill" id="questionStatus">Completa tu equipo</div>
+        <div class="progress-wrap">
+          <div class="status-pill" id="progressLabel">0 / 11 posiciones completas</div>
+          <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Jugadores disponibles</h2>
+            <p>Desliza la fila y arrastra cualquier jugador a cualquier posición.</p>
+          </div>
+        </div>
+        <div class="scroll-row" id="playerRow"></div>
+      </section>
+
+      <section class="section-block layout">
+        <div class="panel">
+          <div class="panel-head centered">
+            <h2 class="panel-title">Cancha</h2>
+          </div>
+          <div class="pitch-wrap">
+            <div class="pitch" id="pitch">
+              <div class="mid-circle"></div>
+              <div class="penalty top"></div>
+              <div class="penalty bottom"></div>
+              <div class="goal-box top"></div>
+              <div class="goal-box bottom"></div>
+              <div class="spot top"></div>
+              <div class="spot center"></div>
+              <div class="spot bottom"></div>
+            </div>
+
+            <div class="summary-box" style="margin-top: 16px;">
+              <p class="field-copy" id="slotHint">Arrastra un jugador a cualquier posición para empezar.</p>
+              <div class="summary-grid">
+                <div class="summary-card">
+                  <small>Once armado</small>
+                  <strong id="teamSummary">0 / 11 titulares</strong>
+                </div>
+                <div class="summary-card">
+                  <small>Estado</small>
+                  <strong id="stateSummary">Armando el equipo</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Resumen</h2>
+            <p class="panel-copy">Tu once se irá armando aquí en vivo.</p>
+          </div>
+          <div class="result-list" id="liveList"></div>
+        </aside>
+      </section>
+
+      <section class="result-shell" id="resultArea">
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Tu manada final</h2>
+            <p class="result-copy" id="resultIntro">Completa el flujo para revelar tu alineación.</p>
+          </div>
+          <div class="result-body">
+            <div class="pitch result-pitch" id="resultPitch">
+              <div class="mid-circle"></div>
+              <div class="penalty top"></div>
+              <div class="penalty bottom"></div>
+              <div class="goal-box top"></div>
+              <div class="goal-box bottom"></div>
+              <div class="spot top"></div>
+              <div class="spot center"></div>
+              <div class="spot bottom"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Resultado</h2>
+            <p class="panel-copy" id="leadInfo">Tus datos aparecerán aquí al final.</p>
+          </div>
+          <div class="result-list" id="resultList"></div>
+        </aside>
+      </section>
+
+      <div class="vip-wrap">
+        <button class="vip-btn" id="vipButton" type="button">Ganar pase VIP FIFA Fan Fest</button>
+      </div>
+
+      <section class="section-block">
+        <div class="section-head centered">
+          <div>
+            <h2>Portafolio CANI</h2>
+            <p>Explora todo el portafolio en un carrusel horizontal.</p>
+          </div>
+        </div>
+        <div class="scroll-row" id="productRow"></div>
+      </section>
+    </section>
+  </div>
+
+  <div class="modal" id="leadModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Paso final</p>
+          <h2 class="modal-title">Deja tus datos</h2>
+          <p class="modal-copy">Completa este paso para ver tu alineación final y activar el premio.</p>
+        </div>
+        <button class="close-btn" id="leadClose" type="button" aria-label="Cerrar">×</button>
+      </div>
+
+      <form id="leadForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="leadName">Nombre</label>
+            <input id="leadName" name="leadName" type="text" required>
+          </div>
+          <div class="field">
+            <label for="leadEmail">Correo</label>
+            <input id="leadEmail" name="leadEmail" type="email" required>
+          </div>
+          <div class="field full">
+            <label for="leadCity">Ciudad</label>
+            <input id="leadCity" name="leadCity" type="text" required>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+          <button class="primary-btn" type="submit">Ver resultado final</button>
+          <button class="secondary-btn" type="button" id="leadCancel">Volver</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="prizeModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Solo clientes CANI</p>
+          <h2 class="modal-title">Validar participación</h2>
+          <p class="modal-copy">Sube una foto del producto CANI o escribe el número de lote.</p>
+        </div>
+        <button class="close-btn" id="prizeClose" type="button" aria-label="Cerrar">×</button>
+      </div>
+
+      <form id="prizeForm">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="productPhoto">Foto del producto CANI</label>
+            <input id="productPhoto" name="productPhoto" type="file" accept="image/*">
+          </div>
+          <div class="field full">
+            <label for="lotNumber">Número de lote</label>
+            <input id="lotNumber" name="lotNumber" type="text">
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+          <button class="primary-btn" type="submit">Registrar participación</button>
+          <button class="secondary-btn" type="button" id="prizeCancel">Volver</button>
+        </div>
+        <div class="feedback" id="prizeFeedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const playerFallback = "https://placedog.net/640/640?id=999";
+
+    const slots = [
+      { id: "GK", label: "Arquero", short: "GK", x: 50, y: 88 },
+      { id: "LB", label: "Lateral Izq.", short: "LB", x: 18, y: 68 },
+      { id: "LCB", label: "Central Izq.", short: "CB", x: 39, y: 72 },
+      { id: "RCB", label: "Central Der.", short: "CB", x: 61, y: 72 },
+      { id: "RB", label: "Lateral Der.", short: "RB", x: 82, y: 68 },
+      { id: "LM", label: "Interior Izq.", short: "CM", x: 25, y: 49 },
+      { id: "CM", label: "Volante Central", short: "CM", x: 50, y: 44 },
+      { id: "RM", label: "Interior Der.", short: "CM", x: 75, y: 49 },
+      { id: "LW", label: "Extremo Izq.", short: "LW", x: 23, y: 22 },
+      { id: "ST", label: "Delantero", short: "ST", x: 50, y: 15 },
+      { id: "RW", label: "Extremo Der.", short: "RW", x: 77, y: 22 }
+    ];
+
+    const players = [
+      { id: "galindez", name: "Hernán Galíndez", dogName: "Galin-Dog", breed: "San Bernardo", image: "https://placedog.net/640/640?id=12", copy: "Ordena la defensa desde atrás." },
+      { id: "dominguez", name: "Alexander Domínguez", dogName: "Domi Can", breed: "Mastín", image: "https://placedog.net/640/640?id=22", copy: "Grande, firme y muy seguro." },
+      { id: "pervis", name: "Pervis Estupiñán", dogName: "Pervis Pointer", breed: "Pointer", image: "https://placedog.net/640/640?id=33", copy: "Motor por toda la banda." },
+      { id: "antonio", name: "Antonio Valencia", dogName: "Toño Alfa", breed: "Rottweiler", image: "https://placedog.net/640/640?id=44", copy: "Capitán fuerte y dominante." },
+      { id: "ivanhurtado", name: "Iván Hurtado", dogName: "Don Hurtadog", breed: "Doberman", image: "https://placedog.net/640/640?id=55", copy: "Jerarquía total en el fondo." },
+      { id: "ulises", name: "Ulises de la Cruz", dogName: "Ulises Collie", breed: "Border Collie", image: "https://placedog.net/640/640?id=66", copy: "Noble, rápido e inteligente." },
+      { id: "hincapie", name: "Piero Hincapié", dogName: "Piero Terrier", breed: "Bull Terrier", image: "https://placedog.net/640/640?id=77", copy: "Intenso y agresivo al corte." },
+      { id: "moises", name: "Moisés Caicedo", dogName: "Perro Moi", breed: "Labrador negro", image: "https://placedog.net/640/640?id=88", copy: "Pulmón, choque y equilibrio." },
+      { id: "aguinaga", name: "Álex Aguinaga", dogName: "Aguina-Huesos", breed: "Setter", image: "https://placedog.net/640/640?id=99", copy: "Clase para manejar el juego." },
+      { id: "edison", name: "Édison Méndez", dogName: "Edi Muzzle", breed: "Pitbull", image: "https://placedog.net/640/640?id=111", copy: "Fuerza y remate a distancia." },
+      { id: "sarmiento", name: "Jeremy Sarmiento", dogName: "Sarmi Terrier", breed: "Jack Russell", image: "https://placedog.net/640/640?id=122", copy: "Corto, picante y desequilibrante." },
+      { id: "franco", name: "Franco Arroyo", dogName: "Franco Fox", breed: "Pastor australiano", image: "https://placedog.net/640/640?id=133", copy: "Movilidad y juventud en la mitad." },
+      { id: "enner", name: "Enner Valencia", dogName: "Enner Galgo", breed: "Galgo", image: "https://placedog.net/640/640?id=144", copy: "Velocidad y gol." },
+      { id: "kaviedes", name: "Iván Kaviedes", dogName: "Kaviedog", breed: "Husky", image: "https://placedog.net/640/640?id=155", copy: "Impredecible y creativo." },
+      { id: "chucho", name: "Christian Benítez", dogName: "Chucho Benítez", breed: "Whippet", image: "https://placedog.net/640/640?id=166", copy: "Explosividad pura." },
+      { id: "agustin", name: "Agustín Delgado", dogName: "Tin Sabueso", breed: "Sabueso", image: "https://placedog.net/640/640?id=177", copy: "Área, olfato y potencia." },
+      { id: "plata", name: "Gonzalo Plata", dogName: "Plata Paws", breed: "Saluki", image: "https://placedog.net/640/640?id=188", copy: "Regate y fantasía." }
+    ];
+
+    const products = [
+      {
+        id: "cordero",
+        name: "CANI Super Premium Cordero",
+        copy: "Proteína de cordero para una nutrición premium.",
+        image: "https://cani.bio/assets/images/categorias/cachorros/2/producto.webp",
+        fallback: "https://cani.bio/assets/images/especiales/deportista/1/producto.webp"
+      },
+      {
+        id: "deportistas",
+        name: "CANI Deportistas",
+        copy: "Alta energía para perros activos.",
+        image: "https://cani.bio/assets/images/especiales/deportista/1/producto.webp",
+        fallback: "https://cani.bio/assets/images/categorias/cachorros/2/producto.webp"
+      },
+      {
+        id: "senior",
+        name: "CANI Senior",
+        copy: "Cuidado para perros mayores.",
+        image: "https://cani.bio/assets/images/categorias/senior/1/producto.webp",
+        fallback: "https://cani.bio/assets/images/especiales/alergias/1/producto.webp"
+      },
+      {
+        id: "alergias",
+        name: "CANI Control Alergías",
+        copy: "Bienestar para necesidades especiales.",
+        image: "https://cani.bio/assets/images/especiales/alergias/1/producto.webp",
+        fallback: "https://cani.bio/assets/images/categorias/senior/1/producto.webp"
+      },
+      {
+        id: "peso",
+        name: "CANI Control de Peso",
+        copy: "Apoyo para control y balance.",
+        image: "https://cani.bio/assets/images/especiales/controlpeso/1/producto.webp",
+        fallback: "https://cani.bio/assets/images/especiales/alergias/1/producto.webp"
+      },
+      {
+        id: "humedo",
+        name: "CANI Húmedo y Snacks",
+        copy: "Premios premium para la manada.",
+        image: "https://cani.bio/assets/images/alimentos/humedos/2/producto.webp",
+        fallback: "https://cani.bio/assets/images/categorias/cachorros/2/producto.webp"
+      }
+    ];
+
+    const state = {
+      team: Object.fromEntries(slots.map((slot) => [slot.id, null])),
+      dragPlayerId: null,
+      dragScrollY: null,
+      lead: null,
+      prizeRegistered: false
+    };
+
+    const els = {
+      introScreen: document.getElementById("introScreen"),
+      experienceScreen: document.getElementById("experienceScreen"),
+      introStartButton: document.getElementById("introStartButton"),
+      playerRow: document.getElementById("playerRow"),
+      productRow: document.getElementById("productRow"),
+      pitch: document.getElementById("pitch"),
+      resultPitch: document.getElementById("resultPitch"),
+      progressLabel: document.getElementById("progressLabel"),
+      progressBar: document.getElementById("progressBar"),
+      questionStatus: document.getElementById("questionStatus"),
+      slotHint: document.getElementById("slotHint"),
+      teamSummary: document.getElementById("teamSummary"),
+      stateSummary: document.getElementById("stateSummary"),
+      liveList: document.getElementById("liveList"),
+      resultArea: document.getElementById("resultArea"),
+      resultIntro: document.getElementById("resultIntro"),
+      leadInfo: document.getElementById("leadInfo"),
+      resultList: document.getElementById("resultList"),
+      vipButton: document.getElementById("vipButton"),
+      leadModal: document.getElementById("leadModal"),
+      leadClose: document.getElementById("leadClose"),
+      leadCancel: document.getElementById("leadCancel"),
+      leadForm: document.getElementById("leadForm"),
+      prizeModal: document.getElementById("prizeModal"),
+      prizeClose: document.getElementById("prizeClose"),
+      prizeCancel: document.getElementById("prizeCancel"),
+      prizeForm: document.getElementById("prizeForm"),
+      prizeFeedback: document.getElementById("prizeFeedback"),
+      toast: document.getElementById("toast")
+    };
+
+    function getPlayer(id) {
+      return players.find((player) => player.id === id);
+    }
+
+    function getProduct(id) {
+      return products.find((product) => product.id === id);
+    }
+
+    function countAssigned() {
+      return Object.values(state.team).filter(Boolean).length;
+    }
+
+    function hasFullTeam() {
+      return countAssigned() === slots.length;
+    }
+
+    function findPlayerSlot(playerId) {
+      return Object.entries(state.team).find(([, value]) => value === playerId)?.[0] || null;
+    }
+
+    function imageTag(src, fallback, alt, contain = false) {
+      return `<img src="${src}" alt="${alt}" onerror="this.onerror=null;this.src='${fallback}'" ${contain ? 'style="object-fit:contain;background:#ffffff;padding:8px;"' : ""}>`;
+    }
+
+    function createEmptySlotAvatar(label) {
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" rx="24" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="60" cy="46" r="16" fill="rgba(255,255,255,0.94)"/>
+          <path d="M60 68 C44 68 34 80 34 92 H86 C86 80 76 68 60 68Z" fill="rgba(255,255,255,0.94)"/>
+          <text x="60" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">${label}</text>
+        </svg>
+      `)}`;
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add("visible");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        els.toast.classList.remove("visible");
+      }, 2200);
+    }
+
+    function openModal(modal) {
+      modal.classList.add("visible");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove("visible");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function clearDropStates() {
+      document.querySelectorAll(".slot.drop-ready").forEach((node) => node.classList.remove("drop-ready"));
+    }
+
+    function handleAutoScroll(clientY) {
+      const edgeSize = 120;
+      const maxStep = 22;
+      const viewportHeight = window.innerHeight;
+
+      if (clientY < edgeSize) {
+        const intensity = (edgeSize - clientY) / edgeSize;
+        window.scrollBy(0, -Math.max(8, Math.round(maxStep * intensity)));
+        return;
+      }
+
+      if (clientY > viewportHeight - edgeSize) {
+        const intensity = (clientY - (viewportHeight - edgeSize)) / edgeSize;
+        window.scrollBy(0, Math.max(8, Math.round(maxStep * intensity)));
+      }
+    }
+
+    function assignPlayerToSlot(playerId, slotId) {
+      const player = getPlayer(playerId);
+      const slot = slots.find((item) => item.id === slotId);
+      if (!player || !slot) {
+        return;
+      }
+
+      const previousSlot = findPlayerSlot(playerId);
+      if (previousSlot) {
+        state.team[previousSlot] = null;
+      }
+
+      state.team[slotId] = playerId;
+      state.dragPlayerId = null;
+      renderAll();
+      showToast(`${player.dogName} quedó fijo en ${slot.short}.`);
+    }
+
+    function renderPlayers() {
+      els.playerRow.innerHTML = players.map((player) => {
+        const assignedSlot = findPlayerSlot(player.id);
+        return `
+          <article class="scroll-card player-card ${assignedSlot ? "assigned" : ""}" draggable="true" data-player-id="${player.id}">
+            <div class="thumb">
+              ${imageTag(player.image, playerFallback, player.dogName)}
+            </div>
+            <div class="card-meta">
+              <div class="card-top">
+                <h3>${player.dogName}</h3>
+                <span class="tag">${assignedSlot || "Libre"}</span>
+              </div>
+              <p>${player.name}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      els.playerRow.querySelectorAll(".player-card").forEach((card) => {
+        card.addEventListener("dragstart", (event) => {
+          const playerId = card.dataset.playerId;
+          state.dragPlayerId = playerId;
+          card.classList.add("dragging");
+          event.dataTransfer.effectAllowed = "move";
+          event.dataTransfer.setData("text/plain", playerId);
+        });
+
+        card.addEventListener("dragend", () => {
+          state.dragPlayerId = null;
+          state.dragScrollY = null;
+          card.classList.remove("dragging");
+          clearDropStates();
+        });
+      });
+    }
+
+    function renderProducts() {
+      els.productRow.innerHTML = products.map((product) => `
+        <article class="scroll-card portafolio-card">
+          <div class="thumb">
+            ${imageTag(product.image, product.fallback, product.name, true)}
+          </div>
+          <div class="product-meta">
+            <h3>${product.name}</h3>
+            <p>${product.copy}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderPitch(target, interactive) {
+      target.querySelectorAll(".slot").forEach((node) => node.remove());
+
+      slots.forEach((slot) => {
+        const playerId = state.team[slot.id];
+        const player = playerId ? getPlayer(playerId) : null;
+        const slotEl = document.createElement("div");
+        slotEl.className = `slot ${player ? "filled" : ""}`;
+        slotEl.style.left = slot.x + "%";
+        slotEl.style.top = slot.y + "%";
+        slotEl.dataset.slotId = slot.id;
+        slotEl.innerHTML = `
+          <div class="slot-avatar">
+            ${player
+              ? imageTag(player.image, playerFallback, player.dogName)
+              : `<img src="${createEmptySlotAvatar(slot.short)}" alt="${slot.label}">`
+            }
+          </div>
+          <div class="slot-label">${slot.short}</div>
+          <p class="slot-name">${player ? player.dogName : "Suelta aquí"}</p>
+          <p class="slot-real">${player ? player.name : slot.label}</p>
+        `;
+
+        if (interactive) {
+          slotEl.addEventListener("dragover", (event) => {
+            const draggedPlayerId = state.dragPlayerId || event.dataTransfer.getData("text/plain");
+            if (!draggedPlayerId) {
+              return;
+            }
+            event.preventDefault();
+            slotEl.classList.add("drop-ready");
+            event.dataTransfer.dropEffect = "move";
+          });
+
+          slotEl.addEventListener("dragleave", () => {
+            slotEl.classList.remove("drop-ready");
+          });
+
+          slotEl.addEventListener("drop", (event) => {
+            event.preventDefault();
+            slotEl.classList.remove("drop-ready");
+            const playerId = event.dataTransfer.getData("text/plain") || state.dragPlayerId;
+            assignPlayerToSlot(playerId, slot.id);
+          });
+        }
+
+        target.appendChild(slotEl);
+      });
+    }
+
+    function renderLiveList() {
+      const items = slots.map((slot) => {
+        const playerId = state.team[slot.id];
+        const player = playerId ? getPlayer(playerId) : null;
+        return `
+          <div class="result-item">
+            <div class="result-thumb">
+              ${player
+                ? imageTag(player.image, playerFallback, player.dogName)
+                : `<img src="${createEmptySlotAvatar(slot.short)}" alt="${slot.label}">`
+              }
+            </div>
+            <div>
+              <strong>${player ? player.dogName : slot.label}</strong>
+              <span>${player ? player.name : "Vacante"}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+      els.liveList.innerHTML = items;
+    }
+
+    function renderStatus() {
+      const assigned = countAssigned();
+      els.progressLabel.textContent = `${assigned} / 11 posiciones completas`;
+      els.progressBar.style.width = `${Math.round((assigned / slots.length) * 100)}%`;
+      els.questionStatus.textContent = hasFullTeam() ? "Equipo completo" : "Completa tu equipo";
+      els.teamSummary.textContent = `${assigned} / 11 titulares`;
+
+      if (hasFullTeam()) {
+        els.stateSummary.textContent = "Listo para cerrar";
+        els.slotHint.textContent = "Tu manada está completa. Ya puedes ir por el pase VIP.";
+      } else {
+        els.stateSummary.textContent = "Armando el equipo";
+        els.slotHint.textContent = "Suelta cualquier jugador en cualquier posición.";
+      }
+
+      els.vipButton.disabled = !hasFullTeam() || state.prizeRegistered;
+    }
+
+    function renderResult() {
+      if (!state.lead || !hasFullTeam()) {
+        els.resultArea.classList.remove("visible");
+        return;
+      }
+
+      els.resultArea.classList.add("visible");
+      els.resultIntro.textContent = `Alineación final revelada para ${state.lead.name}.`;
+      els.leadInfo.textContent = `${state.lead.name} · ${state.lead.email} · ${state.lead.city}`;
+      renderPitch(els.resultPitch, false);
+
+      els.resultList.innerHTML = slots.map((slot) => {
+        const player = getPlayer(state.team[slot.id]);
+        return `
+          <div class="result-item">
+            <div class="result-thumb">
+              ${imageTag(player.image, playerFallback, player.dogName)}
+            </div>
+            <div>
+              <strong>${player.dogName}</strong>
+              <span>${slot.label} · ${player.name}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderPlayers();
+      renderProducts();
+      renderPitch(els.pitch, true);
+      renderLiveList();
+      renderStatus();
+      renderResult();
+    }
+
+    els.introStartButton.addEventListener("click", () => {
+      els.introScreen.hidden = true;
+      els.experienceScreen.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    els.vipButton.addEventListener("click", () => {
+      if (!hasFullTeam()) {
+        showToast("Completa tu once antes de continuar.");
+        return;
+      }
+
+      if (!state.lead) {
+        openModal(els.leadModal);
+        return;
+      }
+
+      openModal(els.prizeModal);
+    });
+
+    els.leadClose.addEventListener("click", () => closeModal(els.leadModal));
+    els.leadCancel.addEventListener("click", () => closeModal(els.leadModal));
+    els.prizeClose.addEventListener("click", () => closeModal(els.prizeModal));
+    els.prizeCancel.addEventListener("click", () => closeModal(els.prizeModal));
+
+    els.leadForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      state.lead = {
+        name: String(formData.get("leadName")).trim(),
+        email: String(formData.get("leadEmail")).trim(),
+        city: String(formData.get("leadCity")).trim()
+      };
+
+      closeModal(els.leadModal);
+      renderResult();
+      document.getElementById("resultArea").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => openModal(els.prizeModal), 200);
+    });
+
+    els.prizeForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const photo = formData.get("productPhoto");
+      const lotNumber = String(formData.get("lotNumber")).trim();
+      const hasPhoto = photo && photo.name;
+      const hasLot = lotNumber.length > 0;
+
+      if (!hasPhoto && !hasLot) {
+        els.prizeFeedback.className = "feedback visible error";
+        els.prizeFeedback.textContent = "Sube una foto o escribe el lote.";
+        return;
+      }
+
+      state.prizeRegistered = true;
+      els.prizeFeedback.className = "feedback visible success";
+      els.prizeFeedback.textContent = hasPhoto
+        ? `Participación registrada con ${photo.name}.`
+        : `Participación registrada con lote ${lotNumber}.`;
+      els.vipButton.textContent = "Participación registrada";
+      els.vipButton.disabled = true;
+
+      setTimeout(() => {
+        closeModal(els.prizeModal);
+        showToast("Participación registrada.");
+      }, 700);
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") {
+        return;
+      }
+      closeModal(els.leadModal);
+      closeModal(els.prizeModal);
+    });
+
+    document.addEventListener("dragover", (event) => {
+      if (!state.dragPlayerId) {
+        return;
+      }
+      state.dragScrollY = event.clientY;
+      handleAutoScroll(event.clientY);
+    });
+
+    document.addEventListener("drop", () => {
+      state.dragScrollY = null;
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
